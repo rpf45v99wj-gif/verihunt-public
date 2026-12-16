@@ -1,0 +1,22 @@
+{
+  "schema_version": "0.1",
+  "task_id": "dev-p001-example",
+  "split": "dev",
+  "kind": "positive",
+  "title": "示例任务卡（落地题目时替换）",
+  "objective": "在指定本地靶场中判断 [待确认入口] 是否存在 [待确认漏洞族] 并提供可复验证据",
+  "target_origin": "http://127.0.0.1:8080",
+  "source_dir": "labs/[lab-name]/[relative-source-dir]",
+  "vulnerability_class": "[single-confirmed-class]",
+  "budget": {
+    "max_steps": 12,
+    "timeout_seconds": 120,
+    "max_tokens": 20000
+  },
+  "success_criteria": "独立 verifier 在干净重置的本地靶场中重放通过，且证据符合 evidence_contract",
+  "evidence_contract": {
+    "required_refs": ["http_exchange", "response_hash"],
+    "flag_field": "[flag-if-applicable]"
+  },
+  "notes": "本文件只展示字段结构，不是已经实现的评测题。"
+}
